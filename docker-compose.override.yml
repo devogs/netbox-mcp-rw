@@ -2,6 +2,12 @@
 # instead of the host address. The main docker-compose.yml is not modified: this file is merged automatically.
 services:
   netbox-mcp:
+    # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
     # Explicit bind addresses (MCP clients connect by IP/port): loopback and the WireGuard address only
     ports: !override
       - "127.0.0.1:8080:8000"
